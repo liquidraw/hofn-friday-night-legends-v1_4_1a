@@ -1,0 +1,20 @@
+spec:
+  name: hofn-friday-night-legends
+  services:
+    - name: web
+      github:
+        repo: HallOfFameNetwork/hofn-friday-night-legends
+        branch: main
+        deploy_on_push: true
+      environment_slug: node-js
+      instance_size_slug: basic-xxs
+      instance_count: 1
+      envs:
+        - key: DATABASE_URL
+          scope: RUN_TIME
+          value: ${DATABASE_URL}
+        - key: LEADERBOARD_SECRET
+          scope: RUN_TIME
+          value: ${LEADERBOARD_SECRET}
+      run_command: npm start
+      build_command: npm install && npm run build
